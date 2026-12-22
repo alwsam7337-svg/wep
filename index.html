@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>متجر علي كا | المتجر الإلكتروني المتكامل للقرطاسية والمستلزمات</title>
+  <meta name="description" content="متجر علي كا - وجهتك الشاملة لجميع الأدوات المكتبية، المدرسية، الفنية، والقرطاسية مع أكثر من 1600 صنف مصنف بدقة.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231e3a5f' stroke-width='2'><path stroke-linecap='round' stroke-linejoin='round' d='M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z'/></svg>">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <span class="badge-pill">قرطاسية ومستلزمات</span>
+    <span>متجر علي كا — أدوات مكتبية، مدرسية، وفنية بأكثر من <strong>1,690</strong> صنف متاح للطلب المباشر</span>
+  </div>
+
+  <!-- Main Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <!-- Options / Categories Drawer Button (الجانب الأيمن) -->
+      <button id="sidebar-menu-btn" class="nav-menu-btn" title="خيارات وأقسام المتجر">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+        <span>خيارات</span>
+      </button>
+
+      <!-- Brand Logo -->
+      <a href="#" class="brand-logo" id="brand-logo">
+        <div class="brand-icon">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+          </svg>
+        </div>
+        <div class="brand-name">متجر <span>علي كا</span></div>
+      </a>
+
+      <!-- Search Bar -->
+      <div class="nav-search">
+        <div class="search-box">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"></path>
+          </svg>
+          <input type="text" id="search-input" placeholder="ابحث في المخزون (اسم الصنف، كود الصنف، أقلام، دفاتر، ملفات...)" autocomplete="off">
+          <button id="search-clear-btn" class="search-clear-btn" title="مسح">✕</button>
+        </div>
+      </div>
+
+      <!-- Nav Actions -->
+      <div class="nav-actions">
+        <!-- Theme Toggle -->
+        <button id="theme-toggle-btn" class="icon-btn" title="التحويل للوضع الليلي / الفاتح">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+          </svg>
+        </button>
+
+        <!-- Wishlist Button -->
+        <button id="wishlist-toggle-btn" class="icon-btn" title="المفضلة">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+          </svg>
+          <span id="wishlist-badge-count" class="badge-counter" style="display: none;">0</span>
+        </button>
+
+        <!-- Cart Button -->
+        <button id="cart-toggle-btn" class="icon-btn" title="سلة المشتريات">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+          </svg>
+          <span id="cart-badge-count" class="badge-counter" style="display: none;">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Category & Subcategory Filter Section -->
+  <section class="categories-nav-section" id="products-showcase">
+    <div class="container">
+      <!-- Section Top Bar -->
+      <div class="categories-top-bar">
+        <div class="categories-title-box">
+          <span class="cat-section-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+            </svg>
+          </span>
+          <div>
+            <h2 class="cat-section-title">الأقسام والتصنيفات</h2>
+            <p class="cat-section-subtitle">تصفح الأصناف حسب القسم الرئيسي والأقسام الفرعية</p>
+          </div>
+        </div>
+        <div class="cat-stats-badge" id="cat-stats-badge">
+          إجمالي الأصناف: <strong>1,692</strong> صنف
+        </div>
+      </div>
+
+      <!-- Main Categories Bar -->
+      <div class="categories-container" id="categories-list">
+        <!-- Rendered via JS -->
+      </div>
+
+      <!-- Subcategories Bar (Dynamic depending on selected main category) -->
+      <div class="subcategories-panel" id="subcategories-panel">
+        <div class="subcategories-panel-header">
+          <span class="subcat-indicator">↳</span>
+          <span class="subcat-panel-title">الأقسام الفرعية التابعة لـ <strong id="subcat-parent-name">الكل</strong>:</span>
+        </div>
+        <div class="subcategories-container" id="subcategories-list">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Store Toolbar & Products Grid -->
+  <main class="products-section">
+    <div class="container">
+      <!-- Toolbar -->
+      <div class="store-toolbar">
+        <div class="toolbar-info">
+          <span>المنتجات المعروضة:</span>
+          <span id="products-count" class="count-badge">0 منتج</span>
+        </div>
+        <div class="toolbar-actions">
+          <div class="sort-select-wrapper">
+            <select id="sort-select" class="sort-select">
+              <option value="default">الترتيب الافتراضي</option>
+              <option value="price-low">السعر: من الأقل للأعلى</option>
+              <option value="price-high">السعر: من الأعلى للأقل</option>
+              <option value="rating">الأعلى تقييماً</option>
+              <option value="newest">الأحدث وصولاً</option>
+            </select>
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="products-grid">
+        <!-- Products cards rendered dynamically via JS -->
+      </div>
+
+      <!-- Pagination / Load More Controls -->
+      <div class="pagination-container" id="pagination-container">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Sidebar Menu (Offcanvas Right Drawer for Categories & Options) -->
+  <div class="sidebar-drawer-overlay" id="sidebar-drawer-overlay">
+    <aside class="sidebar-drawer" role="dialog" aria-modal="true">
+      <div class="sidebar-header">
+        <div class="sidebar-header-title">
+          <span class="sidebar-header-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"></path>
+            </svg>
+          </span>
+          <div>
+            <h3>أقسام المتجر</h3>
+            <p>تصفح الأقسام الرئيسية والفرعية</p>
+          </div>
+        </div>
+        <button id="sidebar-close-btn" class="modal-close-btn" title="إغلاق">✕</button>
+      </div>
+
+      <!-- Quick Stats in Sidebar -->
+      <div class="sidebar-stats-badge">
+        <span><strong id="sidebar-stat-prods">1,692</strong> صنف</span>
+        <span>•</span>
+        <span><strong>9</strong> أقسام رئيسية</span>
+        <span>•</span>
+        <span><strong>36</strong> قسم فرعي</span>
+      </div>
+
+      <!-- Quick Navigation Items in Sidebar -->
+      <div class="sidebar-quick-nav">
+        <button class="sidebar-nav-item active" id="sidebar-all-btn">
+          <span class="nav-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path></svg>
+          </span>
+          <span class="nav-text">كل الأصناف</span>
+          <span class="nav-pill" id="sidebar-total-count">1,692</span>
+        </button>
+        <button class="sidebar-nav-item" id="sidebar-wishlist-btn">
+          <span class="nav-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+          </span>
+          <span class="nav-text">الأصناف المفضلة</span>
+          <span class="nav-pill" id="sidebar-wishlist-count">0</span>
+        </button>
+      </div>
+
+      <div class="sidebar-section-divider">
+        <span>الأقسام الرئيسية والفرعية</span>
+      </div>
+
+      <!-- Dynamic Accordion Tree for Categories, Subcategories, and Products -->
+      <div class="sidebar-accordion" id="sidebar-accordion">
+        <!-- Rendered via JS -->
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="sidebar-footer-btn" id="sidebar-whatsapp-contact">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.072.376-.043.101-.116.433-.506.549-.68.116-.173.231-.144.39-.086s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824z"/></svg>
+          <span>تواصل واتساب</span>
+        </button>
+        <button class="sidebar-footer-btn" id="sidebar-admin-btn">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+          <span>الإدارة</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Shopping Cart Slide-over Drawer -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay">
+    <aside class="cart-drawer" role="dialog" aria-modal="true">
+      <div class="cart-drawer-header">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+          </svg>
+          <h3 style="font-weight: 800; font-size: 1.15rem;">سلة المشتريات</h3>
+        </div>
+        <button id="cart-close-btn" class="modal-close-btn" title="إغلاق">✕</button>
+      </div>
+
+      <!-- Empty Cart State -->
+      <div id="cart-empty-state" style="display: none; padding: 60px 20px; text-align: center;">
+        <div style="color: var(--text-light); margin-bottom: 14px; display: flex; justify-content: center;">
+          <svg width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+          </svg>
+        </div>
+        <h4 style="font-weight: 700; margin-bottom: 6px;">سلتك فارغة حالياً</h4>
+        <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 20px;">استكشف تشكيلتنا وأضف الأصناف المطلوبة إلى السلة.</p>
+      </div>
+
+      <!-- Items List -->
+      <div class="cart-items-list" id="cart-items-list">
+        <!-- Cart Items rendered via JS -->
+      </div>
+
+      <!-- Enhanced Drawer Footer & Summary Card -->
+      <div class="cart-drawer-footer" id="cart-footer">
+        <div class="cart-summary-card">
+          <div class="summary-header">
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+              </svg>
+              <span class="summary-title">ملخص الطلب</span>
+            </div>
+            <span class="summary-badge" id="cart-badge-pill">0 أصناف</span>
+          </div>
+
+          <div class="cart-summary-rows">
+            <div class="cart-summary-row">
+              <span class="row-label">عدد القطع الإجمالية:</span>
+              <span class="row-val" id="cart-pieces-count">0 قطعة</span>
+            </div>
+            <div class="cart-summary-row">
+              <span class="row-label">المجموع الفرعي:</span>
+              <span class="row-val" id="cart-subtotal">0 ر.س</span>
+            </div>
+            <div class="cart-summary-row">
+              <span class="row-label">التجهيز والتوصيل:</span>
+              <span class="row-val highlight-free">حسب الاتفاق</span>
+            </div>
+
+            <div class="cart-summary-divider"></div>
+
+            <div class="cart-summary-row grand-total-row">
+              <div class="grand-total-label">
+                <strong>المجموع الإجمالي:</strong>
+                <small id="cart-price-status-hint">شامل الضريبة</small>
+              </div>
+              <div class="grand-total-val" id="cart-total">
+                0 ر.س
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cart-checkout-actions">
+          <button id="whatsapp-order-btn" class="btn-whatsapp-order">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.072.376-.043.101-.116.433-.506.549-.68.116-.173.231-.144.39-.086s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824z"/>
+            </svg>
+            <span>إرسال الطلب عبر واتساب</span>
+          </button>
+          <div class="whatsapp-guarantee-note">
+            <span>يفتح محادثة واتساب مباشرة مع تفاصيل الأصناف والكميات المطلوبة</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Quick View Modal -->
+  <div class="modal-overlay" id="quickview-modal-overlay">
+    <div class="modal-card quickview-modal-card" style="max-width: 840px;">
+      <div class="modal-header">
+        <h3 style="font-weight: 800;">معاينة تفاصيل المنتج</h3>
+        <button id="quickview-modal-close" class="modal-close-btn" title="إغلاق">✕</button>
+      </div>
+      <div class="modal-body" id="quickview-modal-content">
+        <!-- Loaded via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin PIN / Password Modal (Triggered when accessing the hidden panel) -->
+  <div class="modal-overlay" id="admin-auth-overlay">
+    <div class="modal-card" style="max-width: 400px; text-align: center;">
+      <div class="modal-header">
+        <h3 style="font-weight: 700; justify-content: center; width: 100%;">الدخول إلى لوحة الإدارة</h3>
+        <button id="admin-pin-close" class="modal-close-btn" title="إغلاق">✕</button>
+      </div>
+      <div class="modal-body" style="padding: 28px 24px;">
+        <div style="color: var(--primary); margin-bottom: 12px; display: flex; justify-content: center;">
+          <svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+          </svg>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">
+          أدخل كلمة المرور للوصول إلى إدارة المنتجات والأقسام وإعدادات المتجر.
+        </p>
+        <form id="admin-pin-form">
+          <div class="form-group">
+            <input type="password" id="admin-pin-input" class="form-control" placeholder="كلمة المرور" autocomplete="current-password" style="text-align: center; font-size: 1.1rem; letter-spacing: 2px;">
+          </div>
+          <div style="display: flex; gap: 10px; margin-top: 14px;">
+            <button type="submit" class="btn-primary" style="flex: 1; justify-content: center;">
+              دخول
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIDDEN ADMIN DASHBOARD MODAL -->
+  <div class="admin-modal-overlay" id="admin-modal-overlay">
+    <div class="admin-dashboard-card">
+      <!-- Admin Header -->
+      <div class="admin-header">
+        <div class="admin-header-title">
+          <span class="admin-badge">لوحة الإدارة</span>
+          <h2>إدارة منتجات وأقسام متجر علي كا</h2>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <button id="admin-close-btn" class="modal-close-btn" title="الخروج والعودة للمتجر">✕</button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="admin-tabs">
+        <button class="admin-tab-btn active" data-tab="add-product">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path></svg>
+          إضافة / تعديل منتج
+        </button>
+        <button class="admin-tab-btn" data-tab="products-list">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path></svg>
+          قائمة المنتجات والتعديل عليها
+        </button>
+        <button class="admin-tab-btn" data-tab="categories">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg>
+          إدارة الأقسام
+        </button>
+        <button class="admin-tab-btn" data-tab="files-data">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+          الإعدادات والبيانات
+        </button>
+      </nav>
+
+      <!-- Stats Overview Bar -->
+      <div class="admin-stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+          </div>
+          <div class="stat-info">
+            <h4>إجمالي المنتجات</h4>
+            <div class="stat-value" id="stat-total-products">0</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg>
+          </div>
+          <div class="stat-info">
+            <h4>عدد الأقسام</h4>
+            <div class="stat-value" id="stat-total-categories">0</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          </div>
+          <div class="stat-info">
+            <h4>قيمة المخزون الإجمالية</h4>
+            <div class="stat-value" id="stat-total-inventory">0 <svg class="riyal-icon" viewBox="0 0 1124.14 1256.39" width="1em" height="1.15em" fill="currentColor" style="display:inline-block; vertical-align:-0.16em;"><path d="M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z"/><path d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"/></svg></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+          </div>
+          <div class="stat-info">
+            <h4>منتجات توشك على النفاد</h4>
+            <div class="stat-value" id="stat-low-stock">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Body Content -->
+      <div class="admin-body">
+        <!-- PANE 1: Add / Edit Product Form -->
+        <div class="admin-tab-pane active" id="pane-add-product">
+          <form id="admin-product-form">
+            <h3 id="product-form-title" style="font-size: 1.15rem; font-weight: 800; margin-bottom: 20px;">
+              إضافة منتج جديد للمتجر
+            </h3>
+
+            <div class="product-form-layout">
+              <!-- Left Column: Image Upload & Preview -->
+              <div class="image-upload-wrapper">
+                <label style="font-size: 0.88rem; font-weight: 700;">صورة المنتج</label>
+                <div class="image-preview-box" id="image-preview-box" title="انقر لاختيار صورة من جهازك">
+                  <img id="image-preview-img" src="" alt="معاينة" style="display: none;">
+                  <div class="image-preview-placeholder" id="image-preview-placeholder">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    <span style="font-weight: 700; font-size: 0.9rem;">انقر لاختيار صورة من جهازك</span>
+                    <small style="color: var(--text-light); font-size: 0.78rem;">أو اسحب وأفلت الصورة هنا</small>
+                  </div>
+                </div>
+
+                <div class="image-options">
+                  <input type="file" id="prod-file-upload" accept="image/*" style="display: none;">
+                  <button type="button" class="btn-secondary" onclick="document.getElementById('prod-file-upload').click()" style="color: var(--text-main); border-color: var(--border-light); justify-content: center;">
+                    اختيار صورة من الجهاز
+                  </button>
+                  <div style="text-align: center; color: var(--text-light); font-size: 0.78rem; margin-top: 4px;">أو عبر رابط صورة مباشر:</div>
+                  <input type="url" id="prod-image-url" class="form-control" placeholder="https://example.com/image.jpg">
+                  <button type="button" id="clear-image-btn" class="btn-secondary" style="display: none; color: var(--danger); justify-content: center; font-size: 0.82rem;">
+                    مسح الصورة
+                  </button>
+                </div>
+              </div>
+
+              <!-- Right Column: Product Fields -->
+              <div class="product-fields-wrapper">
+                <div class="form-row">
+                  <div class="form-group" style="flex: 2;">
+                    <label for="prod-name">اسم المنتج *</label>
+                    <input type="text" id="prod-name" class="form-control" placeholder="مثال: قلم حبر سائل فاخر 0.5 ملم أزرق" required>
+                  </div>
+                  <div class="form-group" style="flex: 1;">
+                    <label for="prod-code">رقم الصنف (الكود) *</label>
+                    <input type="text" id="prod-code" class="form-control" placeholder="مثال: 0010" required>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="prod-category">قسم المنتج *</label>
+                    <div class="category-input-group">
+                      <select id="prod-category" class="form-control" required>
+                        <!-- Populated via JS -->
+                      </select>
+                      <button type="button" id="btn-open-cat-modal" class="btn-add-cat-quick" title="إضافة قسم جديد">
+                        + قسم جديد
+                      </button>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="prod-badge">شارة / وسم ترويجي</label>
+                    <select id="prod-badge" class="form-control">
+                      <option value="">بدون شارة</option>
+                      <option value="جديد">جديد</option>
+                      <option value="الأكثر مبيعاً">الأكثر مبيعاً</option>
+                      <option value="خصم مميز">خصم مميز</option>
+                      <option value="عرض خاص">عرض خاص</option>
+                      <option value="الأكثر طلباً">الأكثر طلباً</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="prod-price">سعر البيع (بالريال) *</label>
+                    <input type="number" id="prod-price" class="form-control" placeholder="0.00" step="any" min="0" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="prod-old-price">السعر قبل الخصم (اختياري)</label>
+                    <input type="number" id="prod-old-price" class="form-control" placeholder="0.00" step="any" min="0">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="prod-stock">الكمية المتوفرة في المخزن *</label>
+                  <input type="number" id="prod-stock" class="form-control" value="0" min="0" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="prod-desc">وصف المنتج (اختياري)</label>
+                  <textarea id="prod-desc" class="form-control" rows="3" placeholder="مواصفات ومميزات الصنف..."></textarea>
+                </div>
+
+                <div style="display: flex; gap: 12px; margin-top: 24px;">
+                  <button type="submit" id="product-form-submit-btn" class="btn-primary" style="flex: 1; justify-content: center; padding: 13px;">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path></svg>
+                    نشر وحفظ المنتج في المتجر
+                  </button>
+                  <button type="button" id="product-form-cancel-btn" class="btn-secondary" style="display: none; color: var(--danger); border-color: var(--border-light);">
+                    إلغاء التعديل
+                  </button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- PANE 2: Products List & Editing -->
+        <div class="admin-tab-pane" id="pane-products-list">
+          <div class="admin-table-toolbar">
+            <div style="display: flex; gap: 12px; flex: 1; max-width: 500px;">
+              <input type="text" id="admin-search-input" class="form-control" placeholder="بحث في المنتجات بالاسم أو القسم...">
+              <select id="admin-filter-category" class="form-control" style="max-width: 180px;">
+                <!-- Populated via JS -->
+              </select>
+            </div>
+            <button class="btn-primary" onclick="document.querySelector('[data-tab=\'add-product\']').click()">
+              + إضافة منتج جديد
+            </button>
+          </div>
+
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th style="width: 70px;">الصورة</th>
+                  <th>اسم المنتج</th>
+                  <th>القسم</th>
+                  <th>السعر</th>
+                  <th>المخزون</th>
+                  <th>الوسم</th>
+                  <th style="width: 140px;">إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-table-body">
+                <!-- Populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PANE 3: Categories Management -->
+        <div class="admin-tab-pane" id="pane-categories">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h3 style="font-size: 1.15rem; font-weight: 800;">أقسام وتصنيفات المتجر</h3>
+            <button type="button" class="btn-primary" onclick="document.getElementById('btn-open-cat-modal').click()">
+              + إضافة قسم جديد
+            </button>
+          </div>
+
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th style="width: 60px;">#</th>
+                  <th>اسم القسم</th>
+                  <th>عدد المنتجات المرتبطة</th>
+                  <th style="width: 120px;">إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="categories-table-body">
+                <!-- Populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PANE 4: Files, Store Settings & Password Management -->
+        <div class="admin-tab-pane" id="pane-files-data">
+          <div class="data-sync-box" style="margin-bottom: 24px;">
+            <h3>إعدادات المتجر والتواصل</h3>
+            <p>ضبط رقم الواتساب وبيانات التواصل الظاهرة للعملاء عند إرسال الطلبات.</p>
+            <form id="admin-settings-form" style="margin-top: 16px;">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="setting-store-name">اسم المتجر</label>
+                  <input type="text" id="setting-store-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label for="setting-whatsapp">رقم الواتساب (مع رمز الدولة بدون +)</label>
+                  <input type="text" id="setting-whatsapp" class="form-control" placeholder="966500000000" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="setting-support-phone">هاتف خدمة العملاء</label>
+                  <input type="text" id="setting-support-phone" class="form-control" placeholder="920000000">
+                </div>
+                <div class="form-group">
+                  <label for="setting-support-email">البريد الإلكتروني للدعم</label>
+                  <input type="email" id="setting-support-email" class="form-control" placeholder="support@alika-store.com">
+                </div>
+              </div>
+              <button type="submit" class="btn-primary">حفظ إعدادات المتجر</button>
+            </form>
+          </div>
+
+          <div class="data-sync-box" style="margin-bottom: 24px;">
+            <h3>تغيير كلمة مرور لوحة الإدارة</h3>
+            <p>كلمة المرور الافتراضية عند التسليم هي <code>123456789</code>. يمكنك تغييرها من هنا في أي وقت.</p>
+            <form id="admin-password-form" style="margin-top: 16px;">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="setting-current-password">كلمة المرور الحالية</label>
+                  <input type="password" id="setting-current-password" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label for="setting-new-password">كلمة المرور الجديدة</label>
+                  <input type="password" id="setting-new-password" class="form-control" required>
+                </div>
+              </div>
+              <button type="submit" class="btn-primary">تحديث كلمة المرور</button>
+            </form>
+          </div>
+
+          <div class="data-sync-box">
+            <h3>
+              <span>إدارة وحفظ ملف المنتجات (products.json)</span>
+            </h3>
+            <p>
+              يتم حفظ جميع التعديلات تلقائياً في المتصفح. يمكنك تصدير نسخة احتياطية من ملف <code>products.json</code> أو استيرادها في أي وقت.
+            </p>
+
+            <div class="sync-actions-grid">
+              <!-- Export Button -->
+              <div class="sync-card-btn" id="btn-export-json">
+                <div class="sync-card-icon" style="background: var(--primary-light); color: var(--primary);">
+                  <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                  </svg>
+                </div>
+                <h4>تصدير ملف products.json</h4>
+                <p>تحميل ملف المنتجات الكامل بصيغة JSON</p>
+              </div>
+
+              <!-- File System API Button -->
+              <div class="sync-card-btn" id="btn-save-fsa">
+                <div class="sync-card-icon" style="background: var(--bg-surface-subtle); color: var(--text-main);">
+                  <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path>
+                  </svg>
+                </div>
+                <h4>حفظ مباشر في المجلد</h4>
+                <p>حفظ مباشر إلى ملف في جهازك (Chrome / Edge)</p>
+              </div>
+
+              <!-- Import Button -->
+              <div class="sync-card-btn" id="btn-import-json-trigger">
+                <div class="sync-card-icon" style="background: var(--warning-light); color: var(--warning);">
+                  <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l4-4m0 0l4 4m-4-4v12"></path>
+                  </svg>
+                </div>
+                <h4>استيراد ملف المنتجات</h4>
+                <p>رفع ملف products.json لتحديث الأصناف</p>
+                <input type="file" id="file-import-input" accept=".json,application/json" style="display: none;">
+              </div>
+
+              <!-- Reset Defaults -->
+              <div class="sync-card-btn" id="btn-reset-defaults">
+                <div class="sync-card-icon" style="background: var(--danger-light); color: var(--danger);">
+                  <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                  </svg>
+                </div>
+                <h4>استعادة البيانات الافتراضية</h4>
+                <p>إعادة ضبط المتجر إلى قائمة الأصناف الأصلية</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Category Quick Modal -->
+  <div class="modal-overlay" id="add-cat-modal-overlay">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3 style="font-weight: 800;">إضافة قسم جديد</h3>
+        <button id="btn-close-cat-modal" class="modal-close-btn" title="إغلاق">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="add-category-form">
+          <div class="form-group">
+            <label for="new-cat-name-input">اسم القسم الجديد *</label>
+            <input type="text" id="new-cat-name-input" class="form-control" placeholder="مثال: أدوات هندسية، مستلزمات مكتبية..." required>
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 14px;">
+            إضافة القسم
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 8px;">
+            <div class="brand-icon" style="width: 32px; height: 32px;">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+              </svg>
+            </div>
+            <div class="brand-name">متجر <span>علي كا</span></div>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.88rem; max-width: 360px;">
+            الأدوات المكتبية والمدرسية والفنية والقرطاسية — جودة موثوقة وتجهيز سريع للطلبات.
+          </p>
+        </div>
+        <div style="display: flex; gap: 24px; font-size: 0.88rem; color: var(--text-muted); flex-wrap: wrap;">
+          <span>خدمة العملاء: <strong id="footer-support-phone">920000000</strong></span>
+          <span>الدعم: <strong id="footer-support-email">support@alika-store.com</strong></span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>
+          جميع الحقوق محفوظة © 2026 متجر علي كا للقرطاسية والمستلزمات.
+        </div>
+        <div>
+          <!-- Secret discrete trigger embedded in footer -->
+          <span id="secret-footer-trigger" class="secret-footer-trigger" title="لوحة تحكم المتجر">
+            إدارة المتجر
+          </span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Scripts: Ordered for zero-server compatibility -->
+  <script src="js/products-data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
